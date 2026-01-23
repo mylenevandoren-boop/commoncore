@@ -23,11 +23,19 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	if (start >= size)
 		return (ft_strdup(""));
 	if (len <= (size - start))
+	{
 		dest = malloc(sizeof(char) * (len + 1));
+		if (!dest)
+			return (NULL);
+		ft_strlcpy(dest, s + start, len + 1);
+		return (dest);
+	}
 	else
+	{
 		dest = malloc(sizeof(char) * (size - start + 1));
-	if (!dest)
-		return (NULL);
-	ft_strlcpy(dest, s + start, len + 1);
-	return (dest);
+		if (!dest)
+			return (NULL);
+		ft_strlcpy(dest, s + start, (size - start + 1));
+		return (dest);
+	}
 }

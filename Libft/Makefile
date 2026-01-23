@@ -47,8 +47,7 @@ SOURCE = ft_isalpha.c \
 		 ft_putstr_fd.c \
 		 ft_putendl_fd.c \
 		 ft_putnbr_fd.c \
-		 
-SOURCE_BONUS = ft_lstnew.c \
+		 ft_lstnew.c \
 		 ft_lstadd_front.c \
 		 ft_lstsize.c \
 		 ft_lstlast.c \
@@ -59,18 +58,16 @@ SOURCE_BONUS = ft_lstnew.c \
 		 ft_lstmap.c
 		 
 OBJECT = $(SOURCE:.c=.o)
-OBJECT_BONUS = $(SOURCE_BONUS:.c=.o)
 
 all: $(NAME)
 
+bonus: $(NAME)
+
 $(NAME): $(OBJECT)
 	$(AR) rcs $@ $?
-	
-bonus: $(OBJECT) $(OBJECT_BONUS)
-	$(AR) rcs $(NAME) $(OBJECT) $(OBJECT_BONUS)
 
 clean:
-	rm -f $(OBJECT) $(OBJECT_BONUS)
+	rm -f $(OBJECT)
 
 fclean: clean
 	rm -f $(NAME)

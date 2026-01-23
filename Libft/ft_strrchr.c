@@ -14,22 +14,17 @@
 
 char	*ft_strrchr(const char *s, int c)
 {
-	int	index;
+	size_t	size;
 
-	index = 0;
-	while (c > 256)
+	c = (char)c;
+	size = ft_strlen(s);
+	while (1)
 	{
-		c -= 256;
-	}
-	while (s[index] != '\0')
-	{
-		index++;
-	}
-	while (index >= 0)
-	{
-		if (s[index] == c)
-			return ((char *)(s + index));
-		index--;
+		if (s[size] == c)
+			return ((char *)(s + size));
+		if (size == 0)
+			return (NULL);
+		size--;
 	}
 	return (NULL);
 }

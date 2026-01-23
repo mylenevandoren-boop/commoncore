@@ -18,15 +18,12 @@ char	*ft_strchr(const char *s, int c)
 	size_t	size;
 
 	index = 0;
+	c = (char)c;
 	size = ft_strlen(s);
-	while (c > 256)
-	{
-		c -= 256;
-	}
 	while (index <= size)
 	{
 		if (s[index] == c)
-			return ((char *)&s[index]);
+			return ((char *)s + index);
 		index++;
 	}
 	return (NULL);
